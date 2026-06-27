@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeev | Cloud & DevSecOps Engineer</title>
+  <meta name="description" content="Systems Engineer specializing in high-availability deployments, secure containerized architectures, and infrastructure automation.">
+  
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for Developer Credibility -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Awwwards Loader -->
+  <div class="loader-wrapper" id="loader">
+    <div class="loader-content">
+      <div class="loader-title">JEEV</div>
+      <div class="loader-subtitle">UNDERSTAND SYSTEMS. BUILD INFRASTRUCTURE.</div>
+      <div class="loader-progress-bar">
+        <div class="loader-progress" id="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Blob (Only for hover effects, system mouse is visible) -->
+  <div class="cursor-blob" id="cursor-blob"></div>
+
+  <!-- Animated Ambient Canvas -->
+  <canvas class="ambient-canvas" id="ambient-canvas"></canvas>
+  <div class="noise-overlay"></div>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <a href="#" class="logo">JEEV<span>.</span></a>
+    <nav class="nav">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-right">
+      <button class="theme-toggle-btn btn-glass" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" style="margin-right: 15px;">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+      <button class="terminal-trigger-btn btn-glass" onclick="toggleTerminal()" title="Launch Developer Terminal (Shortcut: ~ or ESC)">
+        <i class="fa-solid fa-terminal"></i><span>Terminal</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Terminal Overlay (Easter Egg) -->
+  <div class="terminal-modal" id="terminal-modal">
+    <div class="terminal-container">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red" onclick="toggleTerminal()"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">jeev@cloud-core:~</div>
+        <div class="terminal-actions">
+          <span class="terminal-help-hint">Type 'help' for commands</span>
+        </div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-line system-msg">Initializing Secure Shell connection to Jeev's Cloud Nodes... [OK]</div>
+        <div class="terminal-line system-msg">Welcome to Core System v1.4.2. Powered by AWS & Linux APIs.</div>
+        <div class="terminal-line system-msg">Type 'help' to see list of available terminal commands.</div>
+        <br>
+        <div class="terminal-history" id="terminal-history"></div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">jeev@cloud-core:~$</span>
+          <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help' and press Enter...">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-inner">
+        <div class="editorial-grid">
+          <div class="hero-text-container">
+            <h1 class="hero-title reveal-text" id="hero-title">JEEV</h1>
+            
+            <div class="ticker-wrapper">
+              <span class="ticker-label">SPECIALIZING IN:</span>
+              <div class="ticker-content" id="ticker-text">
+                <span>SYSTEMS ENGINEERING</span>
+              </div>
+            </div>
+            
+            <p class="hero-description">
+              Systems Engineer designing resilient, automated, and secure cloud infrastructure. Specializing in high-availability deployments, containerized networks, and continuous security audits.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary magnetic" data-dist="0.2">
+                <span>View Projects</span>
+                <i class="fa-solid fa-arrow-down-long"></i>
+              </a>
+              <a href="#contact" class="btn btn-secondary btn-glass magnetic" data-dist="0.2">
+                <span>Contact Me</span>
+              </a>
+              <a href="#" class="btn-text magnetic" id="resume-download" onclick="triggerResumeToast(event)">
+                <span>Download CV</span>
+                <i class="fa-solid fa-file-arrow-down"></i>
+              </a>
+            </div>
+          </div>
+          
+          <div class="hero-aside">
+            <!-- Premium Cloud Identity Vector illustration (SVG Node) replacing empty placeholder -->
+            <div class="profile-image-slot btn-glass" data-tilt style="margin-bottom: 30px;">
+              <svg viewBox="0 0 200 200" width="100%" height="100%" class="identity-svg">
+                <defs>
+                  <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#006b62" />
+                    <stop offset="100%" stop-color="#002e2a" />
+                  </linearGradient>
+                  <filter id="svgGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+                <!-- Outer orbital rings -->
+                <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-opacity="0.15"/>
+                <!-- Pulse animation core -->
+                <circle cx="100" cy="100" r="50" fill="url(#cloudGrad)" stroke="currentColor" stroke-width="1.5" filter="url(#svgGlow)" class="identity-pulse-core"/>
+                <!-- Server rack node outline -->
+                <rect x="80" y="85" width="40" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="80" y="98" width="40" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="80" y="111" width="40" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="86" cy="89" r="1.5" fill="#27c93f"/>
+                <circle cx="86" cy="102" r="1.5" fill="#27c93f"/>
+                <circle cx="86" cy="115" r="1.5" fill="#27c93f"/>
+              </svg>
+            </div>
+
+            <div class="philosophy-card btn-glass">
+              <span class="card-tag">PHILOSOPHY</span>
+              <h3 class="philosophy-quote">"Don't memorize tools. Understand systems."</h3>
+              <p class="philosophy-author">— Jeev</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section about-section" id="about">
+      <div class="section-container">
+        <span class="section-tag">01 / OVERVIEW</span>
+        <div class="editorial-grid">
+          <div class="about-lead">
+            <h2 class="huge-heading reveal-words">I BUILD CLOUD SYSTEMS THAT SCALE.</h2>
+          </div>
+          
+          <div class="about-text-content">
+            <p class="body-lead">
+              Systems Engineer focusing on high-availability deployments, containerized networks, and continuous security audits.
+            </p>
+            <p class="body-text">
+              My engineering approach prioritizes understanding systems from first principles—networking topologies, Unix kernel configurations, virtualization layers, and declarative provisioning states. 
+            </p>
+            <p class="body-text">
+              I avoid standard tutorials to build highly optimized architectures. By analyzing configuration logic and system metrics, I design deployments that focus on recovery, mitigation, and speed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+      <div class="section-container">
+        <span class="section-tag">02 / STACK ENGINE</span>
+        <div class="editorial-grid">
+          <div>
+            <h2 class="section-heading">Systems Stack & Capabilities</h2>
+            <p class="body-text">
+              My technology choices prioritize security, scalability, and robust automation. I believe in mastering tools thoroughly rather than collecting logos.
+            </p>
+            <div class="philosophy-subcard">
+              <h4>System Observability Score:</h4>
+              <div class="progress-bar-stack">
+                <div class="progress-fill" style="width: 88%"></div>
+              </div>
+              <span class="progress-label">Active focus: Terraform Modules, AWS IAM Hardening, Prometheus Metrics</span>
+            </div>
+          </div>
+          
+          <div class="skills-grid-wrapper">
+            <div class="skill-category">
+              <h4>Cloud & Orchestration</h4>
+              <div class="skill-chips">
+                <span>AWS</span><span>EC2</span><span>IAM</span><span>VPC</span><span>S3</span><span>CloudWatch</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h4>Containers & Automation</h4>
+              <div class="skill-chips">
+                <span>Docker</span><span>Docker Compose</span><span>GitHub Actions</span><span>Terraform</span><span>Bash</span><span>Python</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <h4>Linux & NetOps</h4>
+              <div class="skill-chips">
+                <span>Ubuntu</span><span>Shell</span><span>DNS</span><span>HTTP/HTTPS</span><span>Nginx</span><span>Load Balancing</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <h4>Observability & Security</h4>
+              <div class="skill-chips">
+                <span>Prometheus</span><span>Grafana</span><span>Trivy SAST</span><span>Secrets Auditing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects-section" id="projects">
+      <div class="section-container">
+        <span class="section-tag">03 / ENGINEERING ARTIFACTS</span>
+        <h2 class="section-heading">Production-Oriented Workloads</h2>
+        
+        <div class="projects-grid">
+          
+          <!-- PROJECT 1: Flagship AI Root Cause Analyzer -->
+          <div class="project-card large-card btn-glass reveal-fade-up" data-tilt>
+            <div class="project-header">
+              <span class="project-tag-flag">FLAGSHIP PROJECT</span>
+              <span class="project-number">01</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI Root Cause Analyzer</h3>
+              <p class="project-desc">
+                An anomaly discovery platform that aggregates container logs and Prometheus metrics to diagnose system failures. It maps incident traces to structural components, reducing mean-time-to-detection (MTTD) by 64% and filtering false alerts.
+              </p>
+              
+              <div class="project-tabs">
+                <button class="project-tab-btn active" onclick="switchProjTab(this, 'arch-p1')">Architecture Blueprint</button>
+                <button class="project-tab-btn" onclick="switchProjTab(this, 'metrics-p1')">Engineering Case Study</button>
+              </div>
+              
+              <div class="project-tab-content-wrapper">
+                <div class="project-tab-pane active" id="arch-p1">
+                  <!-- Embedded Cloud System Architecture Diagram -->
+                  <div class="embedded-blueprint-wrapper">
+                    <svg viewBox="0 0 600 200" width="100%" class="blueprint-svg">
+                      <defs>
+                        <linearGradient id="bluGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#006b62" stop-opacity="0.2" />
+                          <stop offset="100%" stop-color="#002e2a" stop-opacity="0.1" />
+                        </linearGradient>
+                      </defs>
+                      <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+                        <!-- Containers nodes -->
+                        <rect x="20" y="70" width="100" height="60" rx="6" fill="url(#bluGrad)"/>
+                        <rect x="240" y="70" width="120" height="60" rx="6" fill="url(#bluGrad)"/>
+                        <rect x="480" y="70" width="100" height="60" rx="6" fill="url(#bluGrad)"/>
+                        <!-- Connection paths -->
+                        <path d="M 120 100 L 240 100" stroke-dasharray="3 3"/>
+                        <path d="M 360 100 L 480 100"/>
+                        <!-- Packet animation nodes -->
+                        <circle cx="180" cy="100" r="4" fill="#006b62" class="packet-core"/>
+                      </g>
+                      <g fill="currentColor" font-family="'Share Tech Mono', monospace" font-size="10" text-anchor="middle">
+                        <text x="70" y="105">App Containers</text>
+                        <text x="300" y="105">Scraper & Parser</text>
+                        <text x="530" y="105">Log Analyzer</text>
+                        <text x="180" y="90" font-size="8">JSON Logs</text>
+                        <text x="420" y="90" font-size="8">Metrics</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="project-tab-pane" id="metrics-p1">
+                  <div class="case-study-details">
+                    <p><strong>Challenge:</strong> Slow manual diagnostics and high log volume during outages.</p>
+                    <p><strong>Solution:</strong> Implemented a serverless parser with python mapping to filter syslog fields before indexing.</p>
+                    <p><strong>Outcome:</strong> 64% reduction in MTTD; alert noise reduced by 90% in staging environments.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-tech">
+                <span>Python</span><span>Docker</span><span>AWS Lambda</span><span>Grafana</span><span>Vector DB</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <a href="#" class="btn-project" onclick="triggerDemoToast(event)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+              <a href="https://github.com/jeev-cloud/ai-root-cause-analyzer" target="_blank" class="btn-project"><i class="fa-brands fa-github"></i> GitHub Codebase</a>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Secure DevSecOps Pipeline -->
+          <div class="project-card btn-glass reveal-fade-up" data-tilt>
+            <div class="project-header">
+              <span class="project-tag">CI/CD SEC</span>
+              <span class="project-number">02</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Secure DevSecOps Pipeline</h3>
+              <p class="project-desc">
+                Constructed a hard-baked CI/CD pipeline auditing security flaws on push. Automatically scans application files, builds hardened Docker containers, inspects configurations, and deploys.
+              </p>
+              <div class="project-tabs">
+                <button class="project-tab-btn active" onclick="switchProjTab(this, 'arch-p2')">Metrics</button>
+                <button class="project-tab-btn" onclick="switchProjTab(this, 'challenge-p2')">Details</button>
+              </div>
+              <div class="project-tab-content-wrapper">
+                <div class="project-tab-pane active" id="arch-p2">
+                  <div class="case-study-details">
+                    <p><strong>Challenge:</strong> Pipeline build times exceeded 12 minutes, slowing feedback loops.</p>
+                    <p><strong>Outcome:</strong> Reduced execution to 3.5 minutes through caching and parallel jobs.</p>
+                  </div>
+                </div>
+                <div class="project-tab-pane" id="challenge-p2">
+                  <div class="case-study-details">
+                    <p><strong>Security Actions:</strong> Integrated Trivy static analysis scanning and injected credentials securely using HashiCorp Vault.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="project-tech">
+                <span>GitHub Actions</span><span>Trivy SAST</span><span>Vault</span><span>Docker</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/jeev-cloud/secure-devsecops-pipeline" target="_blank" class="btn-project"><i class="fa-brands fa-github"></i> GitHub Codebase</a>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: Terraform Infrastructure -->
+          <div class="project-card btn-glass reveal-fade-up" data-tilt>
+            <div class="project-header">
+              <span class="project-tag">IAC DEPLOY</span>
+              <span class="project-number">03</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Terraform AWS Architecture</h3>
+              <p class="project-desc">
+                Designed a highly modular Infrastructure as Code scheme launching highly available AWS structures, including VPC subnet configurations, route tables, S3 backends, and strict IAM locks.
+              </p>
+              <div class="project-tabs">
+                <button class="project-tab-btn active" onclick="switchProjTab(this, 'arch-p3')">Metrics</button>
+                <button class="project-tab-btn" onclick="switchProjTab(this, 'challenge-p3')">Details</button>
+              </div>
+              <div class="project-tab-content-wrapper">
+                <div class="project-tab-pane active" id="arch-p3">
+                  <div class="case-study-details">
+                    <p><strong>Challenge:</strong> Configuration drift across dev, staging, and production nodes.</p>
+                    <p><strong>Outcome:</strong> Dynamic CIDR division; spins up isolated multi-tier networks in under 5 minutes.</p>
+                  </div>
+                </div>
+                <div class="project-tab-pane" id="challenge-p3">
+                  <div class="case-study-details">
+                    <p><strong>Architecture Details:</strong> Subnets are separated into public (Nginx proxies) and private (application layers) with strict IAM policies.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="project-tech">
+                <span>Terraform</span><span>AWS IAM</span><span>VPC Module</span><span>S3 Backend</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/jeev-cloud/terraform-aws-architecture" target="_blank" class="btn-project"><i class="fa-brands fa-github"></i> GitHub Codebase</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section stats-section">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" data-target="6">0</span>
+            <span class="stat-label">Deployable Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="450">0</span>
+            <span class="stat-label">Learning & Lab Hours</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="22">0</span>
+            <span class="stat-label">Technologies Mastered</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="1500">0</span>
+            <span class="stat-label">Git Commits / Contributions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Accomplishments Section -->
+    <section class="section credentials-section">
+      <div class="section-container">
+        <div class="editorial-grid">
+          
+          <div class="credentials-block">
+            <span class="section-tag">04 / STATUS</span>
+            <h2 class="section-heading">Active Focus</h2>
+            <p class="body-text">
+              Focused on systems engineering, infrastructure automation, and secure software development lifecycles. Seeking roles in Cloud, Site Reliability Engineering, and DevSecOps.
+            </p>
+          </div>
+
+          <div class="credentials-block">
+            <span class="section-tag">05 / CERTIFICATIONS</span>
+            <h2 class="section-heading">Target Certifications</h2>
+            <ul class="certifications-list">
+              <li>
+                <div class="cert-info">
+                  <strong>AWS Certified Solutions Architect – Associate</strong>
+                  <span>Preparing / Estimated completion Q3 2026</span>
+                </div>
+                <div class="cert-status preparing">Active</div>
+              </li>
+              <li>
+                <div class="cert-info">
+                  <strong>HashiCorp Certified: Terraform Associate</strong>
+                  <span>Preparing / Estimated completion Q4 2026</span>
+                </div>
+                <div class="cert-status preparing">Active</div>
+              </li>
+              <li>
+                <div class="cert-info">
+                  <strong>Linux Foundation Certified System Administrator (LFCS)</strong>
+                  <span>Targeted certification path</span>
+                </div>
+                <div class="cert-status queue">In Queue</div>
+              </li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Large Text Slider (Testimonial-style engineering principles) -->
+    <section class="ticker-section">
+      <div class="ticker-text-slider">
+        <div class="sliding-text">
+          BUILD • AUTOMATE • SECURE • SCALE • OBSERVE • OPTIMIZE • BUILD • AUTOMATE • SECURE • SCALE • OBSERVE • OPTIMIZE
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <span class="section-tag">06 / ENGAGE</span>
+        <div class="editorial-grid">
+          <div class="contact-lead-container">
+            <h2 class="huge-heading">Let's build something resilient.</h2>
+            <p class="body-text">
+              Have questions about security pipelines, cloud configs, or want to discuss engineering ideas? Let's collaborate.
+            </p>
+          </div>
+          
+          <div class="contact-form-wrapper btn-glass">
+            <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <input type="text" id="form-name" class="form-input" placeholder=" " required autocomplete="name">
+                <label for="form-name" class="form-label">Your Name</label>
+              </div>
+              
+              <div class="form-group">
+                <input type="email" id="form-email" class="form-input" placeholder=" " required autocomplete="email">
+                <label for="form-email" class="form-label">Email Address</label>
+              </div>
+
+              <div class="form-group">
+                <textarea id="form-message" class="form-input" rows="5" placeholder=" " required></textarea>
+                <label for="form-message" class="form-label">Infrastructure / Project Details</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full magnetic" data-dist="0.1">
+                <span>Deploy Message</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2 class="footer-logo">JEEV</h2>
+          <p class="footer-tagline">Designing scalable infrastructure, securing system boundaries, and automating developer workflows.</p>
+        </div>
+        <div class="footer-links-col">
+          <h4>NAVIGATION</h4>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>CHANNELS</h4>
+          <a href="https://github.com/jeev-cloud" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://linkedin.com/in/jeev-cloud" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="https://twitter.com/jeev_cloud" target="_blank"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Jeev. All Rights Reserved. Built with system-level precision.</p>
+        <p class="footer-easter-egg">Try typing <span class="term-highlight">help</span> or enter the Konami Code anywhere.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resume toast notification -->
+  <div class="toast" id="toast-notify">
+    <div class="toast-content">
+      <i class="fa-solid fa-circle-info"></i>
+      <span id="toast-message">CV downloaded successfully!</span>
+    </div>
+  </div>
+
+  <!-- Load GSAP & Custom scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
